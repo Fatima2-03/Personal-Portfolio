@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Portfolio - Fatimah Mohammed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #150f3e;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* Neon Glow Effect */
+        .glow {
+            box-shadow: 0 0 10px #9d4edd, 0 0 20px #9d4edd, 0 0 30px #9d4edd;
+            transition: box-shadow 0.3s ease;
+        }
+        .glow:hover {
+            box-shadow: 0 0 15px #9d4edd, 0 0 30px #9d4edd, 0 0 45px #9d4edd;
+        }
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid #9d4edd;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        nav a {
+            color: #e0e0e0;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #9d4edd;
+        }
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header / Hero */
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            margin-top: 70px; /* Account for fixed nav */
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%239d4edd" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.1;
+            animation: scan 5s linear infinite;
+        }
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            color: #5b47d8;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #7661ff;
+        }
+        .hero-content h2 {
+            font-size: 1.5rem;
+            color: #6543e0;
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #301e8a;
+        }
+        /* Sections */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid #1e3a8a;
+        }
+        section h2 {
+            font-size: 2.5rem;
+            color: #6f42e9;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px #6f42e9;
+        }
+        /* About */
+        .about p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .skill-card {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #6f42e9;
+            transition: transform 0.3s ease;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+        }
+        .skill-card h3 {
+            color: #6f42e9;
+            margin-bottom: 10px;
+        }
+        .progress-bar {
+            background: #0a0a0a;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #6f42e9, #1e3a8a);
+            animation: fill 2s ease-in-out;
+        }
+        @keyframes fill {
+            from { width: 0; }
+        }
+        /* Projects */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .project-card {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #6f42e9;
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+        .project-card h3 {
+            color: #6f42e9;
+            margin-bottom: 10px;
+        }
+        .project-card p {
+            margin-bottom: 15px;
+        }
+        .project-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .project-image {
+            width: 100%;
+            max-width: 180px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #6f42e9;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #6f42e9;
+        }
+        /* Experience */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .experience-card {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #6f42e9;
+            transition: transform 0.3s ease;
+        }
+        .experience-card:hover {
+            transform: translateY(-5px);
+        }
+        .experience-card h3 {
+            color: #6f42e9;
+            margin-bottom: 10px;
+        }
+        .experience-card p {
+            margin-bottom: 15px;
+        }
+        .experience-images {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .experience-image {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #6f42e9;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .experience-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #6f42e9;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #6f42e9;
+            color: #0a0a0a;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+            font-weight: 500;
+        }
+        .btn:hover {
+            background: #1e3a8a;
+        }
+        /* CV */
+        .cv p {
+            max-width: 800px;
+            margin: 0 auto 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        /* Social */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .social-card {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #6f42e9;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .social-card:hover {
+            transform: translateY(-5px);
+        }
+        .social-card h3 {
+            color: #6f42e9;
+            margin-bottom: 10px;
+        }
+        .social-card p {
+            margin-bottom: 15px;
+        }
+        /* Contact */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #6f42e9;
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            color: #6f42e9;
+            font-weight: 500;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            background: #0a0a0a;
+            border: 1px solid #1e3a8a;
+            border-radius: 5px;
+            color: #e0e0e0;
+            font-family: inherit;
+        }
+        .contact-form button {
+            width: 100%;
+            padding: 15px;
+            background: #6f42e9;
+            color: #0a0a0a;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            font-weight: 500;
+        }
+        .contact-form button:hover {
+            background: #1e3a8a;
+        }
+        #responseMessage {
+            margin-top: 10px;
+            color: #6f42e9;
+        }
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            padding: 20px 0;
+            text-align: center;
+            border-top: 1px solid #6f42e9;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 15px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .hero-content h2 {
+                font-size: 1.2rem;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            section h2 {
+                font-size: 2rem;
+            }
+            .projects-grid, .experience-grid, .social-grid {
+                grid-template-columns: 1fr;
+            }
+            .project-images, .experience-images {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="logo">
+                <a href="#hero">Fatimah Mohammed</a>
+            </div>
+            <ul>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#cv">CV</a></li>
+                <li><a href="#social">Social</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Fatimah Mohammed</h1>
+                <h2> IS Graduate / GPA:4.52</h2>
+                <p>Front-End Developer </p>
+                <p>KKU / Graduation Year:2024</p>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2>About</h2>
+            <p>A recent graduate aspiring to become a skilled professional in the technology field. I am passionate about continuous learning and personal development, and I am committed to enhancing my skills and achieving my goals through dedication, discipline, and creativity.</p>
+        </div>
+    </section>
+
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>HTML</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 90%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>CSS</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Python</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 80%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Artificial Intelligence</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 70%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Design</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Communication</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 85%;"></div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Project Management</h3>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 75%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2>Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-images">
+                        <img src="app1.png" alt="Rewarded Recycling App Screenshot 1" class="project-image">
+                        <img src="app2.png" alt="Rewarded Recycling App Screenshot 2" class="project-image">
+                        <img src="app3.png" alt="Rewarded Recycling App Screenshot 3" class="project-image">
+                        <img src="app4.png" alt="Rewarded Recycling App Screenshot 4" class="project-image">
+                        <img src="app5.png" alt="Rewarded Recycling App Screenshot 5" class="project-image">
+                        <img src="app6.png" alt="Rewarded Recycling App Screenshot 6" class="project-image">
+                        <img src="app8.png" alt="Rewarded Recycling App Screenshot 7" class="project-image">
+                        <img src="app7.png" alt="Rewarded Recycling App Screenshot 8" class="project-image">
+                        <img src="app9.png" alt="Rewarded Recycling App Screenshot 9" class="project-image">
+                        <img src="app10.png" alt="Rewarded Recycling App Screenshot 10" class="project-image">
+                    </div>
+                    <h3>Rewarded Recycling App</h3>
+                    <p>Led the development of an innovative app using AI technology to sort recyclable materials through image recognition, achieving 94% accuracy in classifying waste into four categories: paper, plastic, metal, and glass. Key Skills: Python, YOLO Algorithm, Dart & Flutter. Challenges: Overcame difficulties in obtaining a large dataset and integrating AI to reach desired accuracy. Impact: Enhanced recycling practices and promoted environmental sustainability.</p>
+                    <a href="Rewarded-Recycling-App.pdf" class="btn">Project Report</a>
+                </div>
+                <div class="project-card">
+                    <div class="project-images">
+                        <img src="rihal1.png" alt="Rihal Landing Page Screenshot 1" class="project-image">
+            
+                    <img src="rihal2.png" alt="Project Image 2" class="project-image">
+                    <img src="rihal3.png" alt="Project Image 1" class="project-image">
+                    <h3>Rihal Landing Page</h3>
+                    <p>“Rihal” is a modern travel planning platform designed to simplify trip organization. The page features an engaging hero section, clear service highlights, and an interactive user account system for login and registration.</p>
+                    <a href="https://fatima2-03.github.io/rihal.landing.page/" class="btn"> Rihal</a>
+                </div>
+                <div class="project-card">
+                    <img src="coffeshop.png" alt="Project Image 1" class="project-image">
+                    <img src="coffeeshop2.png" alt="Project Image 2" class="project-image">
+                    <h3>Coffee Shop Page</h3>
+                    <p>A responsive coffee shop landing page with elegant design, organized sections, and strong visual storytelling to present products and guide users through the coffee experience.</p>
+                    <a href="https://fatima2-03.github.io/fatimah-mohammed/" class="btn"> Coffee Shop</a>
+                </div>
+                 <div class="project-card">
+                    <img src="mwaddy.png" alt="Project Image 1" class="project-image">
+                    <h3>Mwaddy Webpage</h3>
+                    <p>A responsive appointment booking webpage with clear service selection and an intuitive reservation form, designed to simplify scheduling and improve user experience.</p>
+                    <a href="https://fatima2-03.github.io/task2/" class="btn"> Mwaddy</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <section id="experience" class="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <div class="experience-grid">
+                <div class="experience-card">
+                    <div class="experience-images">
+                        <img src="cross-section.png" alt="Cross-Section Visualization" class="experience-image">
+                        <img src="skewt.png" alt="Skew-T Diagram" class="experience-image">
+                    </div>
+                    <h3>Co-op Training at National Center of Meteorology</h3>
+                    <p>Worked in the Application and Database Department. Developed a project titled “Website for Analysis and Visualization of Archived and Forecast Data”.</p>
+                    <a href="CO-OP Report.pdf" class="btn">Co-op Training Report</a>
+                    <a href="CO-OP-TRAINING.pdf" class="btn">NCM Training Certificate</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cv" class="cv">
+        <div class="container">
+            <h2>CV</h2>
+            <p>Motivated and growth-oriented individual with a passion for continuous learning and improvement. Skilled in analytical thinking, problem-solving, and effective teamwork, with the ability to adapt quickly and deliver high-quality results that add real value to projects and organizations.</p>
+            <a href="CV (2).pdf" class="btn">Download CV</a>
+        </div>
+    </section>
+
+    <section id="social" class="social">
+        <div class="container">
+            <h2>Social</h2>
+            <div class="social-grid">
+                <div class="social-card">
+                    <h3>LinkedIn</h3>
+                    <p>Connect with me on LinkedIn.</p>
+                    <a href="https://www.linkedin.com/in/fatimah-alshehri-1940972a8" class="btn">Visit Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+    <div class="container">
+        <h2>Contact Me</h2>
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/xojnjwzz" method="POST">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+            
+            <button type="submit">Send</button>
+            <div id="responseMessage"></div>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Fatimah Mohammed. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Smooth Scrolling for Navigation Links
+    document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    // Form Validation (Prevent submission if fields are empty)
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const response = document.getElementById('responseMessage');
+        
+        if (!name || !email || !message) {
+            e.preventDefault();  // منع الإرسال إذا كانت الحقول فارغة
+            response.textContent = 'Please fill in all fields.';
+            response.style.color = '#ff0000';
+        } else {
+            // إذا كانت الحقول مملوءة، سيتم الإرسال إلى Formspree تلقائياً
+            response.textContent = '';  // مسح أي رسالة سابقة
+        }
+    });
+</script>
+</body>
+</html>
